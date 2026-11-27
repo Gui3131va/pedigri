@@ -1,4 +1,4 @@
-const C="pedigri-201daa9878";
+const C="pedigri-6130af8cd6";
 const F=["./","index.html","manifest.json","icono-180.png","icono-192.png","icono-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
